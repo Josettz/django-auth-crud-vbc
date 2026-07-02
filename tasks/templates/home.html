@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <div class="text-center mb-5">
+    <h1 class="display-4">Gesti&oacute;n de Empleados y Cargos</h1>
+    <p class="lead text-muted">Sistema de administraci&oacute;n con Vistas Basadas en Clases (VBC)</p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body text-center p-5">
+          <div class="mb-3">
+            <span class="badge bg-success bg-opacity-10 p-3">
+              <i class="bi bi-briefcase fs-2 text-success"></i>
+            </span>
+          </div>
+          <h3 class="card-title">Cargos</h3>
+          <p class="card-text text-muted">Administra los cargos de la empresa</p>
+          <a href="{% url 'cargo_list' %}" class="btn btn-success btn-lg px-4">Ir a Cargos</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body text-center p-5">
+          <div class="mb-3">
+            <span class="badge bg-primary bg-opacity-10 p-3">
+              <i class="bi bi-people fs-2 text-primary"></i>
+            </span>
+          </div>
+          <h3 class="card-title">Empleados</h3>
+          <p class="card-text text-muted">Administra los empleados de la empresa</p>
+          <a href="{% url 'empleado_list' %}" class="btn btn-primary btn-lg px-4">Ir a Empleados</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

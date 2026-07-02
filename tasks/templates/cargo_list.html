@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">
+      <span class="badge bg-success me-2">VBC</span>
+      Cargos
+    </h1>
+    <a href="{% url 'cargo_create' %}" class="btn btn-success">
+      + Nuevo Cargo
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle">
+      <thead class="table-success">
+        <tr>
+          <th class="text-center" style="width: 60px;">#</th>
+          <th>Nombre</th>
+          <th>Descripci&oacute;n</th>
+          <th class="text-center" style="width: 200px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cargo in cargos %}
+        <tr>
+          <td class="text-center fw-bold">{{ cargo.id }}</td>
+          <td>{{ cargo.nombre }}</td>
+          <td>{{ cargo.descripcion|default:"<span class='text-muted'>—</span>" }}</td>
+          <td class="text-center">
+            <a href="{% url 'cargo_update' cargo.pk %}" class="btn btn-warning btn-sm me-1">
+              Editar
+            </a>
+            <a href="{% url 'cargo_delete' cargo.pk %}" class="btn btn-danger btn-sm">
+              Eliminar
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            No hay cargos registrados.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-2">
+    &larr; Volver al inicio
+  </a>
+</div>
+{% endblock %}

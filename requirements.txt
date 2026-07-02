@@ -1,0 +1,12 @@
+asgiref==3.11.1
+autopep8==1.7.0
+crispy-bootstrap5==2026.3
+Django==6.0.6
+dj-database-url==3.1.2
+django-crispy-forms==2.6
+gunicorn==26.0.0
+psycopg2-binary==2.9.12
+pycodestyle==2.9.1
+sqlparse==0.5.5
+toml==0.10.2
+whitenoise==6.12.0

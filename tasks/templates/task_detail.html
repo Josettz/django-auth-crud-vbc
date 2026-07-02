@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+          <h4 class="mb-0">{{ task.title }}</h4>
+        </div>
+        <div class="card-body">
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+          <form method="POST">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button class="btn btn-info w-100 mt-3">Actualizar</button>
+          </form>
+          <hr>
+          <div class="d-flex gap-2">
+            <form action="{% url 'complete_task' task.id %}" method="POST" class="flex-fill">
+              {% csrf_token %}
+              <button class="btn btn-success w-100">Completar</button>
+            </form>
+            <form action="{% url 'delete_task' task.id %}" method="POST" class="flex-fill">
+              {% csrf_token %}
+              <button class="btn btn-danger w-100">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
